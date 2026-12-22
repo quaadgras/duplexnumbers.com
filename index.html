@@ -1584,6 +1584,58 @@
                 box-shadow: 4px 4px 0 var(--drop);
             }
             .binder-scroll:hover { text-decoration: none; transform: translate(-50%, -2px); }
+
+            /* ---------- binder: flat, grown-up ---------- */
+            :root { --serif: "STIX Two Text", "Cambria Math", serif; }
+            .binder-label {
+                transform: none;
+                border-radius: 4px;
+                box-shadow: 6px 6px 0 var(--drop);
+                padding: 2rem 2.2rem 1.8rem;
+            }
+            .label-title {
+                font: 600 clamp(3rem, 6vw, 5.4rem)/0.98 var(--serif);
+                letter-spacing: -0.01em;
+                border: none;
+                margin: 0 0 1rem;
+                padding: 0;
+            }
+            .label-formula {
+                font: italic 400 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--serif);
+                color: var(--blue);
+                padding-top: 0.8rem;
+                border-top: 2px solid #1c2029;
+            }
+            .label-formula b { color: var(--red); font-style: normal; font-weight: 500; }
+            .label-note {
+                margin: 0.5rem 0 0;
+                font: 1.05rem/1.4 var(--serif);
+                color: var(--ink-soft);
+            }
+            .binder-sheet {
+                transform: none;
+                border-radius: 4px;
+                box-shadow: 6px 6px 0 var(--drop);
+                background: #fff;
+                padding: 1.6rem 1.4rem 1.1rem;
+            }
+            .binder-sheet .elab { font: italic 500 17px var(--serif); }
+            .binder-sheet .nt, .binder-sheet .lt { font: 500 19px var(--serif); }
+            .binder-sheet .lt { fill: #fff; }
+            .binder-sheet circle.leaf:nth-of-type(n) { fill: var(--blue); }
+            .binder-sheet .axis-labels text { font: 14px "IBM Plex Mono", ui-monospace, monospace; }
+            .binder-sheet .edge, .binder-sheet .axis line { stroke-width: 2; }
+            .binder-sheet .mid, .binder-sheet .leaf { stroke-width: 2; }
+            .binder-sheet .drops line { stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 3 4; }
+            .binder-sheet figcaption { font: italic 1rem var(--serif); color: var(--ink-soft); margin-top: 0.6rem; }
+            .binder-sheet figcaption b { font-style: normal; }
+            .binder-scroll {
+                font: 1rem var(--serif);
+                border-width: 2px;
+                border-radius: 4px;
+                padding: 0.35rem 1rem;
+                box-shadow: 3px 3px 0 var(--drop);
+            }
         </style>
     </head>
     <body>
@@ -1593,12 +1645,11 @@
                 <div class="binder-spine" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div class="binder-front">
                     <div class="binder-label">
-                        <div class="label-row"><span class="label-key">subject</span><span class="label-val">maths</span></div>
                         <h1 class="label-title">Duplex numbers</h1>
-                        <div class="label-row"><span class="label-key">topic</span><span class="label-val">a <b>±</b> b <b>±</b> c</span></div>
+                        <div class="label-formula">a <b>±</b> b <b>±</b> c</div>
+                        <p class="label-note">One number holding several values at once</p>
                     </div>
                     <figure class="binder-sheet" aria-label="The tree of 5 ± 2 ± 1, drawn on a number line: 5 splits into 3 and 7, which split into 2, 4, 6 and 8.">
-                        <span class="tape tape-l" aria-hidden="true"></span><span class="tape tape-r" aria-hidden="true"></span>
                         <svg viewBox="0 0 420 350" role="img">
                     <title>5 ± 2 ± 1 has the values 2, 4, 6 and 8</title>
                     <g class="drops"><line x1="96" y1="247" x2="96" y2="304"/><line x1="172" y1="247" x2="172" y2="304"/><line x1="248" y1="247" x2="248" y2="304"/><line x1="324" y1="247" x2="324" y2="304"/></g>
@@ -1610,11 +1661,9 @@
                     <g class="axis"><line x1="10" y1="306" x2="410" y2="306"/><line x1="20" y1="306" x2="20" y2="318"/><line x1="58" y1="306" x2="58" y2="314"/><line x1="96" y1="306" x2="96" y2="318"/><line x1="134" y1="306" x2="134" y2="314"/><line x1="172" y1="306" x2="172" y2="318"/><line x1="210" y1="306" x2="210" y2="314"/><line x1="248" y1="306" x2="248" y2="318"/><line x1="286" y1="306" x2="286" y2="314"/><line x1="324" y1="306" x2="324" y2="318"/><line x1="362" y1="306" x2="362" y2="314"/><line x1="400" y1="306" x2="400" y2="318"/></g>
                     <g class="axis-labels"><text x="20" y="336">0</text><text x="96" y="336">2</text><text x="172" y="336">4</text><text x="248" y="336">6</text><text x="324" y="336">8</text><text x="400" y="336">10</text></g>
                 </svg>
-                        <figcaption>5 <b>±</b> 2 <b>±</b> 1 = all of these!</figcaption>
+                        <figcaption>5 <b>±</b> 2 <b>±</b> 1, drawn where its values land</figcaption>
                     </figure>
-                    <div class="sticker sticker-star" aria-hidden="true"><span>2<sup>n</sup><br />values</span></div>
-                    <div class="sticker sticker-dot" aria-hidden="true">n + 1<br />numbers</div>
-                    <a class="binder-scroll" href="#intro">open it ↓</a>
+                    <a class="binder-scroll" href="#intro">Read on ↓</a>
                 </div>
             </div>
         </header>
