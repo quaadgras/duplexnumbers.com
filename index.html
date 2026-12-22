@@ -1515,6 +1515,75 @@
                 .sticker-star span { font-size: 0.8rem; margin-top: 0.7rem; }
                 .sticker-dot { display: none; }
             }
+
+            /* ---------- binder: flat, cartoon ---------- */
+            :root { --line: 3px solid #1c2029; --drop: #8f2d23; }
+            .binder {
+                background: var(--binder);
+                box-shadow: none;
+                border-bottom: var(--line);
+            }
+            .binder-spine {
+                background: var(--binder-dark);
+                border-right: var(--line);
+            }
+            .binder-spine i {
+                background: var(--paper);
+                border: var(--line);
+                box-shadow: none;
+            }
+            .binder-label {
+                border: var(--line);
+                border-radius: 10px;
+                box-shadow: 8px 8px 0 var(--drop);
+                transform: rotate(-2deg);
+            }
+            .label-row, .label-title { border-bottom: 2px solid rgba(28, 32, 41, 0.18); }
+            .binder-sheet {
+                background:
+                    repeating-linear-gradient(transparent 0 25px, rgba(46, 125, 215, 0.18) 25px 27px),
+                    #fff;
+                border: var(--line);
+                border-radius: 6px;
+                box-shadow: 8px 8px 0 var(--drop);
+                transform: rotate(2deg);
+            }
+            .tape {
+                background: var(--sun);
+                border: var(--line);
+                box-shadow: none;
+                height: 1.5rem;
+            }
+            .binder-sheet .edge, .binder-sheet .axis line { stroke-width: 3; }
+            .binder-sheet .mid, .binder-sheet .leaf { stroke-width: 3; }
+            .binder-sheet .drops line { stroke-width: 2.5; }
+            .sticker {
+                box-shadow: none;
+            }
+            .sticker-star {
+                clip-path: none;
+                background: none;
+            }
+            .sticker-star::before {
+                content: "";
+                position: absolute; inset: 0;
+                background: #1c2029;
+                clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            }
+            .sticker-star::after {
+                content: "";
+                position: absolute; inset: 7px;
+                background: var(--sun);
+                clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            }
+            .sticker-star span { position: relative; z-index: 1; }
+            .sticker-dot { border: var(--line); box-shadow: 5px 5px 0 var(--drop); }
+            .binder-scroll {
+                background: var(--paper); color: #1c2029; border: var(--line);
+                border-radius: 999px; padding: 0.1rem 1rem 0.2rem; opacity: 1;
+                box-shadow: 4px 4px 0 var(--drop);
+            }
+            .binder-scroll:hover { text-decoration: none; transform: translate(-50%, -2px); }
         </style>
     </head>
     <body>
