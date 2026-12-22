@@ -1715,6 +1715,41 @@
                 backdrop-filter: blur(2px);
             }
             .binder-scroll:hover { background: rgba(255,255,255,0.22); }
+
+            /* ---------- baseline grid: everything in 28px squares ---------- */
+            :root { --g: 28px; }
+            .front-matter, section[id] { padding-top: calc(var(--g) * 2); padding-bottom: calc(var(--g) * 2); }
+            .front-matter > *, section[id] > *, .maths-body > * { margin-top: 0; }
+            .section-label {
+                line-height: var(--g); margin: 0; font-size: 1rem;
+            }
+            h2 {
+                font-size: clamp(1.75rem, 4vw, 2.75rem);
+                line-height: calc(var(--g) * 2);
+                margin: 0 0 var(--g);
+            }
+            h3 { font-size: 1.35rem; line-height: var(--g); margin: 0 0 var(--g) !important; }
+            p, .hero-subtitle { font-size: 1.1rem; line-height: var(--g); margin-bottom: var(--g); }
+            p.lead { font-size: 1.28rem; line-height: var(--g); margin-bottom: var(--g); }
+            sup, sub { line-height: 0; }
+            .contents { line-height: var(--g); gap: 0 1.2rem; }
+            .contents a { padding: 0; }
+            .maths-switch { line-height: var(--g); margin-top: var(--g); }
+            details.maths { margin: 0 0 var(--g); }
+            details.maths > summary { line-height: var(--g); padding: 0; }
+            .maths-body { padding-top: var(--g); }
+            .demo-box, .calc, .aside, .compression, .pair-grid, .example-grid { margin: 0 0 var(--g); }
+            /* nudge each line so its baseline rests on the grid line below it */
+            section[id] p, section[id] h2, section[id] h3, .section-label,
+            details.maths > summary, .front-matter p, .contents a, .maths-switch span {
+                position: relative; top: var(--nudge, 0.42rem);
+            }
+            section[id] h2 { --nudge: 0.98rem; }
+            @media (max-width: 700px) {
+                h2 { font-size: 1.6rem; line-height: var(--g); }
+                section[id] h2 { --nudge: 0.32rem; }
+            }
+            .contents a { --nudge: 0.38rem; }
         </style>
     </head>
     <body>
@@ -3784,5 +3819,62 @@
                 }
             })();
         </script>
-    </body>
+    
+        <script>
+            // Keep the page on its 28px graph-paper grid: align the grid to the
+            // text column, then give every block a bottom margin that ends it on
+            // a grid line, so the next block starts on one too.
+            (function () {
+                const G = 28;
+                const flows = () => document.querySelectorAll(".front-matter, section[id]");
+                let queued = false;
+                function snapChildren(container) {
+                    for (const el of container.children) {
+                        if (el.matches("script, style")) continue;
+                        el.style.marginBottom = "";
+                        if (el.matches(".calc, .demo-box, .aside, .compression")) {
+                            el.style.minHeight = "";
+                            const h = el.getBoundingClientRect().height;
+                            el.style.minHeight = Math.ceil(h / G - 0.001) * G + "px";
+                        }
+                        if (el.matches("details.maths[open]")) {
+                            const body = el.querySelector(".maths-body");
+                            if (body) snapChildren(body);
+                        }
+                        const cs = getComputedStyle(el);
+                        if (cs.display === "none" || cs.position === "absolute") continue;
+                        const r = el.getBoundingClientRect();
+                        const base = parseFloat(cs.marginBottom) || 0;
+                        const shift = cs.position === "relative" ? parseFloat(cs.top) || 0 : 0;
+                        const bottom = r.bottom - shift + scrollY - originY + base;
+                        const extra = (G - ((bottom % G) + G) % G) % G;
+                        el.style.marginBottom = base + extra + "px";
+                    }
+                }
+                let originY = 0;
+                function snap() {
+                    queued = false;
+                    const first = document.querySelector(".front-matter");
+                    if (!first) return;
+                    const sec = document.getElementById("notation");
+                    const r = sec.getBoundingClientRect();
+                    const padL = parseFloat(getComputedStyle(sec).paddingLeft) || 0;
+                    const x = r.left + padL;
+                    originY = first.getBoundingClientRect().top + scrollY;
+                    document.body.style.backgroundPosition = x + "px " + originY + "px";
+                    flows().forEach(snapChildren);
+                }
+                function queue() {
+                    if (!queued) { queued = true; requestAnimationFrame(snap); }
+                }
+                addEventListener("load", queue);
+                addEventListener("resize", queue);
+                if (document.fonts) document.fonts.ready.then(queue);
+                document.addEventListener("toggle", queue, true);
+                const ro = new ResizeObserver(queue);
+                document.querySelectorAll("section[id] > *, .front-matter > *, .cover-wrap").forEach((el) => ro.observe(el));
+                queue();
+            })();
+        </script>
+</body>
 </html>
