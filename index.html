@@ -1636,6 +1636,85 @@
                 padding: 0.35rem 1rem;
                 box-shadow: 3px 3px 0 var(--drop);
             }
+
+            /* ---------- binder: realistic, restrained ---------- */
+            .binder {
+                background:
+                    radial-gradient(ellipse at 55% 35%, rgba(255,255,255,0.07), transparent 60%),
+                    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.22) 100%),
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+                    repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 3px),
+                    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px),
+                    var(--binder);
+                border-bottom: none;
+            }
+            .binder-spine {
+                background:
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+                    linear-gradient(90deg, rgba(0,0,0,0.28), rgba(0,0,0,0.08) 45%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.35)),
+                    var(--binder-dark);
+                border-right: none;
+                box-shadow: 1px 0 0 rgba(255,255,255,0.08), 3px 0 6px -2px rgba(0,0,0,0.35);
+            }
+            .binder-spine i {
+                border: none;
+                background: radial-gradient(circle at 38% 32%, #fbfbfb 0, #c9cdd2 35%, #7d848c 75%, #5b6168 100%);
+                box-shadow: 0 1px 2px rgba(0,0,0,0.45), inset 0 0 0 3px rgba(255,255,255,0.15);
+                position: relative;
+            }
+            .binder-spine i::after {
+                content: ""; position: absolute; inset: 32%;
+                border-radius: 50%; background: #3b2a27;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+            }
+            .binder-label {
+                position: relative;
+                border: none;
+                border-radius: 3px;
+                background: #fbf9f3;
+                box-shadow:
+                    0 0 0 6px rgba(255,255,255,0.10),
+                    0 0 0 7px rgba(0,0,0,0.12),
+                    0 1px 1px rgba(0,0,0,0.15),
+                    0 10px 24px -10px rgba(0,0,0,0.45);
+            }
+            .binder-label::after {
+                /* clear plastic pocket */
+                content: ""; position: absolute; inset: -6px; border-radius: 5px; pointer-events: none;
+                background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.05) 22%, transparent 40%, transparent 78%, rgba(255,255,255,0.10) 100%);
+            }
+            .label-formula { border-top: 1px solid rgba(28,32,41,0.55); }
+            .binder-sheet {
+                position: relative;
+                border: none;
+                border-radius: 1px;
+                background:
+                    radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.02), transparent 70%),
+                    #fffefb;
+                box-shadow:
+                    0 1px 1px rgba(0,0,0,0.12),
+                    0 2px 4px rgba(0,0,0,0.12),
+                    0 16px 30px -14px rgba(0,0,0,0.5);
+                transform: rotate(0.8deg);
+            }
+            .binder-sheet::before, .binder-sheet::after { content: none; }
+            .binder-sheet-unused {
+                content: ""; position: absolute; bottom: 10px; width: 45%; height: 18px; z-index: -1;
+                box-shadow: 0 14px 12px rgba(0,0,0,0.35);
+            }
+            .binder-sheet::before { left: 8px; transform: rotate(-3deg); }
+            .binder-sheet::after { right: 8px; transform: rotate(3deg); }
+            .binder-sheet .edge, .binder-sheet .axis line { stroke: #22262e; stroke-width: 1.6; }
+            .binder-sheet .mid { stroke: #22262e; stroke-width: 1.6; }
+            .binder-sheet .leaf { stroke: none; }
+            .binder-scroll {
+                border: 1px solid rgba(255,255,255,0.55);
+                background: rgba(255,255,255,0.12);
+                color: #fff;
+                box-shadow: none;
+                backdrop-filter: blur(2px);
+            }
+            .binder-scroll:hover { background: rgba(255,255,255,0.22); }
         </style>
     </head>
     <body>
