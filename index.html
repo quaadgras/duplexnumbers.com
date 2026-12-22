@@ -1469,6 +1469,52 @@
                 .cover-frame { padding: 1.6rem 1rem 1.2rem; }
                 .front-matter { padding: 2rem 1rem 0.5rem; }
             }
+
+            /* ---------- binder: full screen, original red ---------- */
+            :root { --binder: #c94a3e; --binder-dark: #9e3328; }
+            .cover-wrap { padding: 0; }
+            .binder {
+                max-width: none;
+                min-height: 100vh;
+                min-height: 100svh;
+                border-radius: 0;
+                transform: none;
+                box-shadow: inset 0 -4px 0 var(--binder-dark);
+            }
+            .binder-spine { flex-basis: 4.5rem; border-radius: 0; padding: 12vh 0; }
+            .binder-spine i { width: 1.6rem; height: 1.6rem; }
+            .binder-front {
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: clamp(2rem, 5vw, 5rem);
+                padding: 3rem clamp(1.5rem, 5vw, 5rem);
+            }
+            .binder-label { width: min(44vw, 30rem); padding: 1.2rem 1.6rem 1rem; }
+            .label-title { font-size: clamp(3rem, 6.5vw, 6rem); }
+            .binder-sheet { width: min(42vw, 34rem); }
+            .sticker-star { top: 2rem; right: 2.5rem; width: 8rem; height: 8rem; }
+            .sticker-star span { font-size: 1.15rem; }
+            .sticker-dot {
+                top: auto; bottom: 2.5rem; left: 2.5rem; width: 6rem; height: 6rem;
+                background: var(--paper); border-color: #fff; color: var(--blue); font-size: 1.3rem;
+            }
+            .binder-scroll {
+                position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+                font: 700 1.4rem var(--hand); color: #fff; text-decoration: none; opacity: 0.9;
+            }
+            .binder-scroll:hover { opacity: 1; text-decoration: underline; }
+            @media (max-width: 860px) {
+                .binder-front { flex-direction: column; gap: 1.6rem; padding: 3rem 1rem 4rem; }
+                .binder-label { width: min(100%, 26rem); }
+                .binder-sheet { width: min(100%, 26rem); }
+                .label-title { font-size: clamp(2.6rem, 11vw, 4rem); }
+                .binder-spine { flex-basis: 2.2rem; padding: 3rem 0; }
+                .binder-spine i { width: 0.95rem; height: 0.95rem; }
+                .sticker-star { width: 5.4rem; height: 5.4rem; top: 0.5rem; right: 0.3rem; }
+                .sticker-star span { font-size: 0.8rem; margin-top: 0.7rem; }
+                .sticker-dot { display: none; }
+            }
         </style>
     </head>
     <body>
@@ -1499,11 +1545,12 @@
                     </figure>
                     <div class="sticker sticker-star" aria-hidden="true"><span>2<sup>n</sup><br />values</span></div>
                     <div class="sticker sticker-dot" aria-hidden="true">n + 1<br />numbers</div>
+                    <a class="binder-scroll" href="#intro">open it ↓</a>
                 </div>
             </div>
         </header>
 
-        <section class="hero front-matter">
+        <section class="hero front-matter" id="intro">
             <div class="hero-text">
                 <p class="hero-subtitle">
                     A duplex number is an expression like 5 ± 2 ± 1, read as
